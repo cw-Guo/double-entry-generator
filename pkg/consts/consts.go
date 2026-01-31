@@ -36,6 +36,8 @@ const (
 	ProviderTd = "td"
 	// ProviderBmo is the name for BMO provider.
 	ProviderBmo = "bmo"
+	// ProviderBofa is the name for Bofa provider.
+	ProviderBofa = "bofa"
 	//ProviderBocomCredit is the name for Bocom credit card provider.
 	ProviderBocomCredit = "bocom_credit"
 	//ProviderJD is the name for JD provider
