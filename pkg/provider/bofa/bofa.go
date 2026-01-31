@@ -65,7 +65,7 @@ func (bofa *Bofa) Translate(filename string) (*ir.IR, error) {
 		} else {
 			// TODO: implement credit mode
 		}
-		log.Printf("Parsed %d lines of the file %s", bofa.LineNum, filename)
+		log.Printf("Parsed line %d", bofa.LineNum)
 	}
 	return bofa.convertToIR(), nil
 }

@@ -4,10 +4,11 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/abc_debit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/alipay"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bmo"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bocom_credit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bocom_debit"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bofa"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/ccb"
-	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/citic"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/cmb"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/hsbchk"
@@ -41,6 +42,7 @@ type Config struct {
 	Icbc                            *icbc.Config         `yaml:"icbc,omitempty"`
 	Td                              *td.Config           `yaml:"td,omitempty"`
 	Bmo                             *bmo.Config          `yaml:"bmo,omitempty"`
+	Bofa                            *bofa.Config         `yaml:"bofa,omitempty"`
 	BocomDebit                      *bocom_debit.Config  `yaml:"bocom_debit,omitempty" mapstructure:"bocom_debit,omitempty"`
 	BocomCredit                     *bocom_credit.Config `yaml:"bocom_credit,omitempty" mapstructure:"bocom_credit,omitempty"`
 	JD                              *jd.Config           `yaml:"jd,omitempty"`

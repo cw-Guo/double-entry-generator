@@ -19,4 +19,4 @@ const (
 	CreditMode CardMode = "Credit"
 )
 
-const LocalTimeFormat = "8/21/2025"
+const LocalTimeFormat = "01/02/2006"
