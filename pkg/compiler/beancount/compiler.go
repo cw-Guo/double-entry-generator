@@ -59,6 +59,10 @@ func (b *BeanCount) initTemplates() error {
 	if err != nil {
 		return fmt.Errorf("Failed to init the normalOrder template. %v", err)
 	}
+	balanceAssertionTemplate, err = template.New("balanceAssertion").Funcs(funcMap).Parse(balanceAssertion)
+	if err != nil {
+		return fmt.Errorf("Failed to init the balanceAssertion template. %v", err)
+	}
 	huobiTradeBuyOrderTemplate, err = template.New("tradeBuyOrder").Funcs(funcMap).Parse(huobiTradeBuyOrder)
 	if err != nil {
 		return fmt.Errorf("Failed to init the tradeBuyOrder template. %v", err)
@@ -195,6 +199,14 @@ func (b *BeanCount) writeBill(file io.Writer, index int) error {
 	switch o.OrderType {
 	default:
 		fallthrough
+	case ir.OrderTypeBalanceAssertion:
+		err = balanceAssertionTemplate.Execute(&buf, &BalanceAssertionVars{
+			PayTime:  o.PayTime,
+			Balance:  o.Money,
+			Account:  o.MinusAccount,
+			Currency: b.Config.DefaultCurrency,
+			Comment:  o.Note,
+		})
 	case ir.OrderTypeNormal:
 		currency := b.getCurrency(o)
 		err = normalOrderTemplate.Execute(&buf, &NormalOrderVars{

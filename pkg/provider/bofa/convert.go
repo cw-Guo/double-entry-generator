@@ -10,12 +10,19 @@ import (
 func (bofa *Bofa) convertToIR() *ir.IR {
 	itermediateRepresentation := ir.New()
 	for _, transaction := range bofa.Transactions {
+
 		irO := ir.Order{
-			Peer:    "",
-			Item:    sanitizeDescription(transaction.Description),
-			PayTime: transaction.Date,
-			Type:    getTypeFromAmount(transaction.Amount),
-			Money:   getMoneyFromAmount(transaction.Amount),
+			OrderType: ir.OrderTypeNormal,
+			Peer:      "",
+			Item:      sanitizeDescription(transaction.Description),
+			PayTime:   transaction.Date,
+			Type:      getTypeFromAmount(transaction.Amount),
+			Money:     getMoneyFromAmount(transaction.Amount),
+		}
+
+		if transaction.Amount == 0 {
+			irO.OrderType = ir.OrderTypeBalanceAssertion
+			irO.Money = getMoneyFromAmount(transaction.Balance)
 		}
 		itermediateRepresentation.Orders = append(itermediateRepresentation.Orders, irO)
 	}
@@ -23,7 +30,7 @@ func (bofa *Bofa) convertToIR() *ir.IR {
 }
 
 func getTypeFromAmount(amount float64) ir.Type {
-	if amount > 0 {
+	if amount < 0 {
 		return ir.TypeSend
 	} else {
 		return ir.TypeRecv

@@ -49,6 +49,10 @@ func (bofa Bofa) GetAccountsAndTags(order *ir.Order, cfg *config.Config, target,
 		resMinus = cashAccount
 	}
 
+	if order.OrderType == ir.OrderTypeBalanceAssertion {
+		return ignore, cashAccount, cashAccount, nil, nil
+	}
+
 	for _, rule := range cfg.Bofa.Rules {
 		match := true
 
