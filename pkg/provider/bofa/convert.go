@@ -2,6 +2,7 @@ package bofa
 
 import (
 	"math"
+	"strings"
 
 	"github.com/deb-sig/double-entry-generator/v2/pkg/ir"
 )
@@ -10,8 +11,8 @@ func (bofa *Bofa) convertToIR() *ir.IR {
 	itermediateRepresentation := ir.New()
 	for _, transaction := range bofa.Transactions {
 		irO := ir.Order{
-			Peer:    "BofA",
-			Item:    transaction.Description,
+			Peer:    "",
+			Item:    sanitizeDescription(transaction.Description),
 			PayTime: transaction.Date,
 			Type:    getTypeFromAmount(transaction.Amount),
 			Money:   getMoneyFromAmount(transaction.Amount),
@@ -31,4 +32,9 @@ func getTypeFromAmount(amount float64) ir.Type {
 
 func getMoneyFromAmount(amount float64) float64 {
 	return math.Abs(amount)
+}
+
+func sanitizeDescription(description string) string {
+	// replace the double quotes with single quotes
+	return strings.ReplaceAll(description, "\"", "'")
 }
