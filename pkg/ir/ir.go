@@ -29,18 +29,18 @@ type IR struct {
 // Order is the intermediate representation for the order.
 type Order struct {
 	OrderType       OrderType
-	Peer            string
-	Item            string
+	Peer            string // Payee
+	Item            string // Transaction Narrative
 	Category        string
 	MerchantOrderID *string
 	OrderID         *string
 	Money           float64
-	Note            string
+	Note            string // comment for the transaction
 	PayTime         time.Time
 	Type            Type // 方向，一般为 收/支
 	TypeOriginal    string
 	TxTypeOriginal  string // 交易类型
-	Method          string
+	Method          string // 交易方式，如信用卡，微信，支付宝等
 	Amount          float64
 	Price           float64
 	Currency        string
@@ -87,9 +87,10 @@ const (
 type OrderType string // 为 IR 设置的交易类别
 
 const (
-	OrderTypeNormal          OrderType = "Normal"          // 流水交易
-	OrderTypeHuobiTrade      OrderType = "HuobiTrade"      // 火币交易
-	OrderTypeSecuritiesTrade OrderType = "SecuritiesTrade" // 证券交易
+	OrderTypeNormal           OrderType = "Normal"           // 流水交易
+	OrderTypeBalanceAssertion OrderType = "BalanceAssertion" // 余额断言
+	OrderTypeHuobiTrade       OrderType = "HuobiTrade"       // 火币交易
+	OrderTypeSecuritiesTrade  OrderType = "SecuritiesTrade"  // 证券交易
 
 	// China Securities specific
 	OrderTypeChinaSecuritiesBankTransferToBroker   OrderType = "ChinaSecuritiesBankTransferToBroker"   // 银行转证券

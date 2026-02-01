@@ -27,6 +27,7 @@ import (
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/boc"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bocom_credit"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bocom_debit"
+	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/bofa"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/ccb"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/citic"
 	"github.com/deb-sig/double-entry-generator/v2/pkg/provider/cmb"
@@ -64,6 +65,8 @@ func New(name string) (Interface, error) {
 		return td.New(), nil
 	case consts.ProviderBmo:
 		return bmo.New(), nil
+	case consts.ProviderBofa:
+		return bofa.New(), nil
 	case consts.ProviderBocomDebit:
 		return bocom_debit.New(), nil
 	case consts.ProviderBocomCredit:

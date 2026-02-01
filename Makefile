@@ -163,7 +163,7 @@ clean-wasm: ## Clean wasm-dist dir
 build-wasm: clean-wasm ## Build WebAssembly's version
 	@mkdir -p wasm-dist
 	GOOS=js GOARCH=wasm go build -o wasm-dist/double-entry-generator.wasm $(LD_FLAGS) $(CMD_DIR)/
-	@cp "$$(go env GOROOT)/misc/wasm/wasm_exec.js" wasm-dist/
+	@cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" wasm-dist/
 	@cp wasm/* wasm-dist/
 	@echo "Build wasm completed! Type \`make run-wasm-server\` to run wasm."
 

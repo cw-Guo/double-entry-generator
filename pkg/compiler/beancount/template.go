@@ -5,6 +5,20 @@ import (
 	"time"
 )
 
+// Balance assertion
+var balanceAssertion = `
+{{ .PayTime.Format "2006-01-02" }} balance {{ EscapeString .Account }} {{ .Balance | printf "%.2f" }} {{ .Currency }} {{ if .Comment }} ; {{ .Comment }}{{ end }}
+
+`
+
+type BalanceAssertionVars struct {
+	PayTime  time.Time
+	Balance  float64
+	Account  string
+	Currency string
+	Comment  string
+}
+
 // 普通账单的模版（消费账）
 var normalOrder = `{{ .PayTime.Format "2006-01-02" }} * "{{ EscapeString .Peer }}" {{- if .Item }} "{{ EscapeString .Item }}"{{ end }}{{ range .Tags }} #{{ . }}{{ end }}{{ if .Note }} ; {{ .Note }}{{ end }}
 	{{- range $key, $value := .Metadata }}{{ if $value }}{{ printf "\n" }}	{{ $key }}: "{{ $value }}"{{end}}{{end}}
@@ -178,6 +192,7 @@ const etfMergeOrderBeancount = `{{.PayTime.Format "2006-01-02"}} * "{{ EscapeStr
 
 var (
 	normalOrderTemplate                          *template.Template
+	balanceAssertionTemplate                     *template.Template
 	huobiTradeBuyOrderTemplate                   *template.Template
 	huobiTradeBuyOrderDiffCommissionUnitTemplate *template.Template
 	huobiTradeSellOrderTemplate                  *template.Template
